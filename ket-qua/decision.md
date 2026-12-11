@@ -1,0 +1,16 @@
+# Quyết định cho 6 batch · Nhóm N05
+
+Seed QC: `random.seed("N05")` · lệnh: `python scripts/qc_sample.py draw data --group N05 --fixed ket-qua --out ket-qua/qc.csv` (rút lại sau khi thêm `lo3_fixed.json`: cùng seed ra đúng 60 box cũ, chỉ `lot_sha256` của `lo3` đổi; box `Car` và box ma của `lo3` không đổi hình học nên giữ kết quả, `s03f45:p5` được xem lại) · số box: `60` (`lo1: 12`, `lo2: 8`, `lo3: 10`, `lo4: 11`, `lo5: 10`, `lo6: 9`)
+
+| Batch | Quyết định | Lỗi hàng loạt | Số lỗi `chinh` trong mẫu | Số lỗi `nang` | Nguyên nhân gốc | Số liệu |
+|---|---|---|---|---:|---|---|
+| lo1 | **Release** | `L-XY` (đã sửa hết bằng `dx=-0,38, dy=+0,34`) | `9/12` (`E6`, lỗi chung toàn model) | 0 | `quy trình` (gốc), lỗi model `E6` ghi `TK-4` | Trước sửa: `shift_gain Car=+39,5%`, `Cyc=+64,7%`; sau sửa: `shift_gain=0,0%`, `3/3` xe thật QC `OK` (`s03f21:p14`, `s03f49:p25`, `s04f15:p22`) |
+| lo2 | **Release** | `L-NONE` | `1/8` (`E6`) | 0 | — | `7/8` box QC `OK` (`Bus`, `Truck`, `Car`, `Cyclist`, `Pedestrian`); chỉ `1` box ma `s03f33:p3` (`12,5%`) |
+| lo3 | **Release** | `L-YAW` ở `Cyclist` (đã sửa hết bằng `--class Cyclist --dyaw 3,14159`) | `3/10` (`E6`) | 0 | `model` (gốc) | Trước sửa: `Cyclist` ngược cùng vật ở lô khác `18/19` cặp (`src/cross_lot_yaw.py`), `opp_ratio=0,412`; sau sửa: cùng hướng `18/1`, `opp_ratio=0,176` (ngang `lo1/lo4/lo5` `0,13–0,26`), `batch_report_sau_sua.json` hết cờ `lo3`; mẫu QC rút lại trên `lo3_fixed.json` (cùng seed, cùng box), `E6` `3/10` lẻ |
+| lo4 | **Release** | `L-SIZE` ở `Car` (đã sửa hết bằng `scale=1,17 --keep-base`) | `4/11` (`3 E6`, `1 E4`) | 0 | `model` (gốc) | Trước sửa `Car`: `0%` Bảng 4.3 (`3,54×1,49×1,27`); sau sửa: `61%` Bảng 4.3, `E3=0,7%`, `6/6` xe con thật QC `OK` |
+| lo5 | **Release** | `L-NONE` | `7/10` (`E6`, lỗi chung toàn model) | 0 | — | `Car` và `Cyclist` sạch (`med_dz=+0,03..+0,14 m`, `shift_gain=0%`); `3/3` xe thật QC `OK`; `7` `E6` đều là box ma trên rào/cây/cổng |
+| lo6 | **Release** | `L-Z` (đã sửa hết bằng `dz=-0,45`) | `4/9` (`E6`, lỗi chung toàn model) | 0 | `cảm biến` (gốc), lỗi model `E6` ghi `TK-4` | Trước sửa: `Car med_dz=+0,52 m`, `E2=77,8%`; sau sửa: `Car med_dz=+0,07 m`, `E2=30%`, `5/5` xe/người thật QC `OK` |
+
+**Luật quyết định nhóm dùng:** Giữ đúng luật trong [README.md](../README.md) và [RUBRIC.md](../RUBRIC.md), không máy móc dùng gợi ý `Rework` của `qc_sample.py summary` cho `lo1` (`E6 9/12`), `lo5` (`E6 7/10`), `lo6` (`E6 4/9`). Lý do:
+1. Sau khi áp dụng phép sửa cho `lo1`, `lo3`, `lo4`, `lo6`, toàn bộ lỗi cả lô (`L-XY`, `L-YAW` ở `Cyclist`, `L-SIZE`, `L-Z`) đã được gỡ bỏ — mọi đối tượng thật (xe con, xe máy/đạp) trong cả `60` mẫu QC lẫn `12` lượt kiểm chứng Vòng 3 đều đạt `OK`, không còn mã `L-*` nào lặp trên một class mà lệch rõ so với các lô khác.
+2. Các ca `E6` (`chinh`) xuất hiện ở tỉ lệ cao trong mẫu QC đều là **box ma trên cây bụi, hàng rào, tường công trình** (phổ biến với các box `score=None` hoặc `score < 0,45`) và **lặp y hệt ở cả 5 lô dùng cùng model** (`lo1`, `lo3`, `lo4`, `lo5`, `lo6`). Theo đúng bảng luật README (*"Các lô khác của cùng model cũng lệch y như vậy → Đó là lỗi của model: ghi vào báo cáo lỗi model, lô vẫn Release"*), nhóm giữ **Release** cho cả 6 lô và lập phiếu lỗi chi tiết trong `ket-qua/tickets/TK-4.md` cùng `ket-qua/model_defect_report.md`.

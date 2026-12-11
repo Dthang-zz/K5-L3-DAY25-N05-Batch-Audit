@@ -1,0 +1,83 @@
+{
+  "group": "N05",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.38,
+        "dy": 0.34
+      },
+      "evidence": "shift_gain Car=+39.5%, Cyc=+64.7% trước sửa; sau --dx -0.38 --dy 0.34 tăng 51% điểm LiDAR trong box (26884->40684), shift_gain=0.0%; soi 6 box T4 (s04f15:p12, s03f49:p9, s01f29:p2) và 3/3 xe thật QC OK (E6 cây bụi là lỗi chung model ở TK-4)",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "không chỉ số batch_rule_* nào vượt ngưỡng; soi 4 box T4 (s01f05:p23, s05f28:p9, s04f12:p17) và QC 7/8 OK (12.5% E6 lẻ)",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "batch_rule_yaw: 7/17=41.2% Cyclist ngược Car gần nhất (lo1 0.26, lo4 0.20, lo5 0.13); src/cross_lot_yaw.py ghép cùng vật ở frame liền kề cùng chuỗi: Cyclist lo3 ngược lô khác 18/19 cặp (1 cùng/18 ngược, các cặp không có lo3 là 20 cùng/2 ngược) trong khi Car lo3 cùng hướng 26/33; sau --class Cyclist --dyaw 3.14159: opp_ratio 0.176, Cyclist cùng hướng lô khác 18/1, yaw trong (0,pi) 0.42->0.58 như lô khác (0.59-0.69); 5 lượt soi camera T4 trước đó kết luận đúng hướng nhưng không box nào nằm trong cặp ghép, ghi rõ ở slide 4",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 8,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.17,
+        "scale_w": 1.17,
+        "scale_h": 1.17,
+        "keep_base": true
+      },
+      "evidence": "135/135 Car bị thu nhỏ ~0.855x (lwh=3.54x1.49x1.27m, 0% đạt Bảng 4.3, E3=35.6%); sau scale 1.17 --keep-base đạt 61% Bảng 4.3, E3=0.7%; soi s04f27:p3, s02f06:p31 và 6/6 xe con thật QC OK",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car (med_dz=+0.14m, lwh=4.12x1.74x1.50m) và Cyclist (med_dz=+0.03m) không vượt ngưỡng; soi 6 box T4 (s01f18:p4, s04f58:p9, s04f58:p5) và 3/3 xe thật QC OK (7 ca E6 trên rào/cây là lỗi chung toàn model ghi ở TK-4)",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "mọi class bay cao khỏi nền (Car med_dz=+0.518m E2=77.8%, Cyc +0.555m E2=71.4%); sau --dz -0.45 đưa Car med_dz về +0.07m, Cyc +0.10m; soi s04f47:p3, s01f43:p10 và 5/5 xe/người thật QC OK (4 ca E6 cây bụi là lỗi chung model ở TK-4)",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 9,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

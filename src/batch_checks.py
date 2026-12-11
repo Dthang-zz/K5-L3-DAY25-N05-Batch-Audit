@@ -106,25 +106,130 @@ def rule_points(box, ctx):
     return ["E6"] if len(ctx.points_in(box)) < 5 else []
 
 
+def yaw_diff(a, b):
+    d = abs(a - b) % math.tau
+    return min(d, math.tau - d)
+
+
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Median box base and ground offset (base - ctx.ground_z) per class -> L-Z."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 5:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        k = cls.lower()
+        med_base = round(statistics.median(base(b) for b in grp), 3)
+        evidence[f"median_base_{k}"] = med_base
+        evidence[f"n_{k}"] = len(grp)
+        dz_vals = [base(b) - gz for b in grp if (gz := ctx.ground_z(b)) is not None]
+        if len(dz_vals) >= 5:
+            med_dz = round(statistics.median(dz_vals), 3)
+            e2_rate = round(sum(abs(d) > 0.3 for d in dz_vals) / len(dz_vals), 3)
+            evidence[f"median_dz_{k}"] = med_dz
+            evidence[f"e2_rate_{k}"] = e2_rate
+            if len(dz_vals) >= 12 and abs(med_dz) > 0.25 and e2_rate >= 0.50:
+                flag = True
+                evidence[f"ref_{k}"] = ref
+        elif len(grp) >= 12 and abs(med_base - ref) > 0.25:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+            evidence[f"ref_{k}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Median (l, w, h), Table 4.3 pass rate and E3 rate per class -> L-SIZE."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 12:
+            continue
+        k = cls.lower()
+        med_l = round(statistics.median(b["l"] for b in grp), 3)
+        med_w = round(statistics.median(b["w"] for b in grp), 3)
+        med_h = round(statistics.median(b["h"] for b in grp), 3)
+        in_43 = round(sum(all(lo <= b[c] <= hi for c, (lo, hi) in zip("lwh", bounds)) for b in grp) / len(grp), 3)
+        e3_rate = round(sum(bool(rule_size(b, ctx)) for b in grp) / len(grp), 3)
+        evidence[f"n_{k}"] = len(grp)
+        evidence[f"median_lwh_{k}"] = [med_l, med_w, med_h]
+        evidence[f"in_table_4_3_{k}"] = in_43
+        evidence[f"e3_rate_{k}"] = e3_rate
+        out_med = any(not lo <= med <= hi for med, (lo, hi) in zip((med_l, med_w, med_h), bounds))
+        if in_43 < 0.25 or e3_rate > 0.30 or out_med:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Center offset between box and ctx.points_in, plus XY shift point-gain check -> L-XY."""
+    shifts = [(sx, sy) for sx in (-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0)
+              for sy in (-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0)]
+    evidence, flag = {}, False
+    for cls in SIZES:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 12:
+            continue
+        k = cls.lower()
+        dx_vals, dy_vals, e6_cnt = [], [], 0
+        cached = []
+        for b in grp:
+            pts = ctx.points_in(b)
+            if len(pts) < 5:
+                e6_cnt += 1
+            else:
+                dx_vals.append(float(np.median(pts[:, 0]) - b["x"]))
+                dy_vals.append(float(np.median(pts[:, 1]) - b["y"]))
+            all_pts = ctx.points(b["frame"])
+            reach = math.hypot(b["l"] / 2, b["w"] / 2) + 1.5
+            dx = all_pts[:, 0] - b["x"]
+            dy = all_pts[:, 1] - b["y"]
+            sub = (np.abs(dx) <= reach) & (np.abs(dy) <= reach) & (np.abs(all_pts[:, 2] - b["z"]) <= b["h"] / 2)
+            cached.append((dx[sub], dy[sub], math.cos(b["yaw"]), math.sin(b["yaw"]), b["l"] / 2, b["w"] / 2))
+
+        pts_0 = 0
+        best_pts, best_shift = -1, (0.0, 0.0)
+        for sx, sy in shifts:
+            cnt = 0
+            for dx, dy, c, s, hl, hw in cached:
+                rx, ry = dx - sx, dy - sy
+                cnt += int(np.count_nonzero((np.abs(c * rx + s * ry) <= hl) & (np.abs(-s * rx + c * ry) <= hw)))
+            if sx == 0.0 and sy == 0.0:
+                pts_0 = cnt
+            if cnt > best_pts:
+                best_pts, best_shift = cnt, (sx, sy)
+
+        gain = round((best_pts - pts_0) / max(pts_0, 1), 3)
+        evidence[f"n_{k}"] = len(grp)
+        evidence[f"e6_rate_{k}"] = round(e6_cnt / len(grp), 3)
+        if dx_vals:
+            evidence[f"median_offset_xy_{k}"] = [round(statistics.median(dx_vals), 3),
+                                                 round(statistics.median(dy_vals), 3)]
+        evidence[f"best_shift_xy_{k}"] = list(best_shift)
+        evidence[f"shift_gain_{k}"] = gain
+        if gain >= 0.25 and math.hypot(*best_shift) >= 0.25:
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Share of Cyclists oriented > 135 deg from nearest Car within 8 m -> clue for L-YAW."""
+    opp, total = 0, 0
+    for b in lot:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+        total += 1
+        if yaw_diff(b["yaw"], nearest["yaw"]) > math.radians(135):
+            opp += 1
+    ratio = round(opp / total, 3) if total else 0.0
+    flag = total >= 10 and ratio >= 0.35
+    evidence = {"cyclist_opp_vs_car_8m": opp, "cyclist_with_car_8m": total, "opp_ratio": ratio}
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -160,7 +265,7 @@ def find_lots(data_dir, fixed_dir=None):
     return lots
 
 
-def class_table(name, boxes):
+def class_table(name, boxes, ctx=None):
     rows = []
     for cls in SIZES:
         group = [b for b in boxes if b["label"] == cls]
@@ -168,8 +273,17 @@ def class_table(name, boxes):
             continue
         med = {k: statistics.median(b[k] for b in group) for k in "lwh"}
         inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])) for b in group)
+        if ctx is not None:
+            dz_vals = [base(b) - gz for b in group if (gz := ctx.ground_z(b)) is not None]
+            med_dz = round(statistics.median(dz_vals), 2) if dz_vals else "-"
+            e2 = round(sum(abs(d) > 0.3 for d in dz_vals) / len(dz_vals), 2) if dz_vals else "-"
+            e3 = round(sum(bool(rule_size(b, ctx)) for b in group) / len(group), 2)
+            e6 = round(sum(bool(rule_points(b, ctx)) for b in group) / len(group), 2)
+        else:
+            med_dz = e2 = e3 = e6 = "-"
         rows.append((name, cls, len(group), *(round(med[k], 2) for k in "lwh"),
-                     round(inside / len(group), 2), round(statistics.median(base(b) for b in group), 2)))
+                     round(inside / len(group), 2), round(statistics.median(base(b) for b in group), 2),
+                     med_dz, e2, e3, e6))
     return rows
 
 
@@ -193,7 +307,7 @@ def run(lots):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
         report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
-        table.extend(class_table(name, boxes))
+        table.extend(class_table(name, boxes, ctx))
     return report, flags, table
 
 
@@ -214,7 +328,7 @@ def main():
             writer = csv.writer(handle)
             writer.writerow(("lot", "frame", "box_id", "class", "code", "rule"))
             writer.writerows(flags)
-    print("lot | class | n | l | w | h | trong_bang_4_3 | base")
+    print("lot | class | n | l | w | h | trong_bang_4_3 | base | med_dz | E2 | E3 | E6")
     for row in table:
         print(" | ".join(map(str, row)))
     flagged = [f"{e['lot']}:{e['type']}" for e in report if e["flag"]]

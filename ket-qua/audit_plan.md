@@ -55,4 +55,5 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
-- (Chưa có thay đổi sau mốc 15:00)
+- thay đổi 14:15: Giữ nguyên tổng ngân sách 40 lượt, điều chỉnh phân bổ thực tế theo lô thành `lo1: 6, lo2: 4, lo3: 8, lo4: 7, lo5: 6, lo6: 9` (thay cho `7, 7, 7, 6, 7, 6`) vì `lo3` và `lo6` đều bị `batch_rule_yaw` gắn cờ `L-YAW` nên cần thêm lượt soi camera để xác nhận/bác bỏ, và `lo4` cần soi thêm 2 xe thật do 2 lượt đầu rơi vào box ma `E6`; bù lại giảm lượt dự phòng ở `lo2` (chỉ mở 4 lượt) và `lo1, lo5` (mỗi lô 6 lượt).
+- thay đổi 14:50: `lo3` đổi từ `L-NONE` sang `L-YAW` ở `Cyclist` và sửa bằng `--class Cyclist --dyaw 3.14159` vì `src/cross_lot_yaw.py` (chỉ đọc số liệu nhãn, không tốn lượt) cho thấy `Cyclist` `lo3` ngược cùng vật ở `lo1/lo4/lo5/lo6` `18/19` cặp trong khi `Car` vẫn cùng hướng; giả thuyết H4 không bị bác bỏ như kết luận ban đầu (kết luận cũ dựa trên 5 lượt soi camera không nằm trong cặp ghép). Không mở thêm box, tổng vẫn `40/40`; QC rút lại cùng seed `N05`.

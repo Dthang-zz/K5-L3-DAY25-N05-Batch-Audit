@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p7,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên bụi cây sau xe Peugeot trắng (cam01)
+lo1,s01f29,p17,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên hàng cây dải phân cách (cam01)
+lo1,s01f29,p19,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên tán cây sau xe sedan đen (cam01)
+lo1,s03f21,p14,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,"Sedan trắng tại ngã tư cam05: sau sửa L-XY khớp 118 điểm, dz=+0.10m"
+lo1,s03f49,p11,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên cây xanh sau rào trắng (cam08)
+lo1,s03f49,p12,Pedestrian,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma đặt trong bụi cây dải phân cách (cam08)
+lo1,s03f49,p21,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên thân cây sau hàng rào trắng (cam08)
+lo1,s03f49,p25,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,Người đi xe đạp áo trắng cam07: khớp cụm người-xe (216 điểm)
+lo1,s03f49,p30,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên hàng cây ven đường (cam08)
+lo1,s03f49,p37,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,"Box ma trên bụi cây dải phân cách (cam01, 15 điểm, dz=-1.08m)"
+lo1,s04f15,p22,Car,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,OK,,"SUV xám cam01: sau sửa L-XY ôm khít 927 điểm, đúng hướng"
+lo1,s05f39,p27,Cyclist,ee37f7f09e7d54a2748d806d3b7598a0270930ce6bbdda3a74340f3df01bdaec,P1,E6,chinh,Box ma trên bụi cây dải phân cách (cam08)
+lo2,s01f05,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Minivan bạc phía trước cam05: 89 điểm khớp, dz=+0.02m"
+lo2,s01f44,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Người/xe đạp cạnh lề đường cam01: khớp 43 điểm, dz=-0.09m"
+lo2,s01f44,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Sedan tối màu giữa hai xe trắng cam01: 396 điểm khít, dz=+0.03m"
+lo2,s02f22,p6,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Người đi bộ áo đen trên vỉa hè cam01: 71 điểm khớp, dz=+0.19m"
+lo2,s02f22,p16,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Sedan đen phía trước cam01: 28 điểm khớp, dz=+0.11m"
+lo2,s03f33,p3,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E6,chinh,Box ma trên hàng cây/biển hiệu vỉa hè cam08 (101 điểm)
+lo2,s04f12,p15,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe buýt xanh dương sau rào cam05: 339 điểm khớp, dz=+0.12m"
+lo2,s05f28,p2,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe tải xanh/trắng sau dải cây cam07: 157 điểm khớp, dz=+0.18m"
+lo3,s01f33,p12,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,Xe ô tô sát trái cam01: 40 điểm khớp mép xe
+lo3,s03f45,p3,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,chinh,"Box ma trên thân cây ven đường cam01 (74 điểm) · vị trí/kích thước không đổi sau lật yaw, vẫn là box ma"
+lo3,s03f45,p4,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,chinh,"Box ma trên cây/cột sau rào trắng cam08 (70 điểm) · vị trí/kích thước không đổi sau lật yaw, vẫn là box ma"
+lo3,s03f45,p5,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E1,nang,"Sau lật yaw xe máy cam08 ngược đầu"
+lo3,s03f45,p41,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Mercedes đen phía trước cam01: 15 điểm khớp đầu xe, dz=-0.07m"
+lo3,s04f59,p3,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,E6,chinh,Box gán nhầm Car lên hàng rào/làn xe đạp cam08
+lo3,s05f12,p18,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"Sedan xám phía trước cam07: 464 điểm khít, dz=+0.08m"
+lo3,s05f12,p29,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,Xe ở ngã tư xa 38m cam07: 35 điểm khớp xe
+lo3,s05f12,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,"SUV tối màu cam01: 1517 điểm ôm khít, dz=+0.22m"
+lo3,s05f24,p24,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P1,OK,,Xe con tại ngã tư xa 48m cam01: 30 điểm khớp đầu xe
+lo4,s02f06,p1,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,E6,chinh,Box ma ở cột đèn/góc ngã tư cam01 (20 điểm)
+lo4,s02f06,p20,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,Xe con phía sau bụi cây dải phân cách cam05: sau sửa khớp 365 điểm
+lo4,s02f06,p28,Cyclist,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,E4,nhe,"Người đi bộ cạnh cột/cây trên vỉa hè bị gán Cyclist (cam01, 35 điểm)"
+lo4,s03f52,p29,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,E4,chinh,"Xe buýt phía trước bị gán nhầm nhãn Car (cam05, l=4.19m)"
+lo4,s03f52,p33,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,E6,chinh,Box ma trên cột ven đường cam08 (6 điểm)
+lo4,s04f07,p1,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,SUV tối màu sau rào vàng cam05: sau sửa kích thước khớp 776 điểm
+lo4,s04f07,p23,Cyclist,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,E6,chinh,Box ma trên rào vàng giữa đường cam05 (246 điểm rào)
+lo4,s04f07,p25,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,"Xe trắng phía xa 36.6m cam01: sau sửa khớp 65 điểm, dz=+0.16m"
+lo4,s04f27,p2,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,"SUV xám cam01: sau sửa scale 1.17 ôm khít 1224 điểm, dz=+0.21m"
+lo4,s04f27,p13,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,"Xe tối màu sau rào vàng cam05: sau sửa khớp 355 điểm, dz=+0.12m"
+lo4,s05f09,p22,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P1,OK,,"MPV bạc phía trước cam05: sau sửa khớp 167 điểm, dz=+0.05m"
+lo5,s01f18,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Xe phía xa 37.6m qua kính xe trắng cam01: 57 điểm khớp
+lo5,s01f18,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma đè lên vùng nắp capo/gần cảm biến xe thu dữ liệu (d=1.3m)
+lo5,s01f18,p31,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma trên bụi cây dải phân cách cam01 (18 điểm)
+lo5,s01f40,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe trắng xa 45m cam01: 61 điểm khớp, dz=+0.14m"
+lo5,s01f40,p12,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma trên hàng cây ven đường cam01 (43 điểm)
+lo5,s01f40,p22,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma ở dải cây lề đường bị che sau cửa xe cam05 (64 điểm)
+lo5,s02f33,p5,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe Audi trắng cam08: 330 điểm khít, đúng yaw, dz=+0.11m"
+lo5,s04f13,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma đặt lên tường tôn công trình và hàng rào cam07 (223 điểm)
+lo5,s04f13,p7,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma giữa mặt đường trống/rào cam01 (2 điểm)
+lo5,s04f58,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma lên rào/tường công trình cam01 (165 điểm)
+lo6,s01f56,p4,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,E6,chinh,Box ma trên bụi cây dải phân cách cam08 (103 điểm)
+lo6,s02f34,p1,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,OK,,Sedan bạc phía xa 44.8m cam01: sau hạ dz khớp 48 điểm
+lo6,s02f34,p5,Pedestrian,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,E6,chinh,Box ma trên thân cây vỉa hè cam01 (14 điểm)
+lo6,s02f34,p9,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,OK,,SUV bạc sau rào trắng cam05: sau sửa --dz -0.45 khớp 534 điểm
+lo6,s02f34,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,E6,chinh,Box ma trên gốc cây và bó vỉa cam01 (165 điểm)
+lo6,s02f34,p28,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,OK,,Xe máy/đạp lề phải cam01: sau sửa --dz -0.45 chạm nền dz=-0.12m
+lo6,s03f57,p24,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,E6,chinh,Box ma trên thân cây sau hàng rào trắng cam01 (35 điểm)
+lo6,s05f41,p16,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,OK,,Taxi xanh trắng cam01: sau sửa --dz -0.45 chạm mặt đường
+lo6,s05f41,p27,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P1,OK,,"Người đi xe máy tại ngã tư cam01: sau sửa --dz -0.45 khớp 104 điểm, dz=-0.08m"
